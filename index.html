@@ -12,7 +12,7 @@
 :root{--bg:#070B1F;--bg2:#1B1458;--ink:#E8ECFF;--muted:#9BA7CF;--acc:#7BD8FF;--acc2:#A78BFF;--line:rgba(150,170,255,.2);--card:rgba(18,24,64,.6);--hover:rgba(123,216,255,.12);--on:#0A1030;--side:rgba(7,11,31,.86);--grad:linear-gradient(135deg,#7BD8FF,#A78BFF);color-scheme:dark}
 :root[data-theme="light"]{--bg:#EEF0FF;--bg2:#C9D0FF;--ink:#16193A;--muted:#474F7A;--acc:#4338CA;--acc2:#7C3AED;--line:rgba(67,56,202,.2);--card:rgba(255,255,255,.84);--hover:rgba(67,56,202,.08);--on:#FFFFFF;--side:rgba(255,255,255,.86);--grad:linear-gradient(135deg,#4338CA,#7C3AED);--shadow:0 10px 30px -14px rgba(67,56,202,.4);color-scheme:light}
 :root[data-theme="light"] body{background:radial-gradient(900px 600px at 88% -8%,#D4D8FF,transparent 62%),radial-gradient(800px 600px at -5% 105%,#FFD9EC,transparent 58%),linear-gradient(#F2F3FF,#F9F1FB);background-attachment:fixed}
-:root[data-theme="light"] :is(.card,.row,.stats div,.run,.pl,.chips li,.seg,.tab,.tools2 input,.msg input,.msg textarea){box-shadow:var(--shadow)}
+:root[data-theme="light"] :is(.card,.row,.stat,.run,.pl,.chips li,.seg,.tab,.tools2 input,.msg input,.msg textarea){box-shadow:var(--shadow)}
 :root[data-theme="light"] .side{box-shadow:6px 0 30px -18px rgba(67,56,202,.35)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font:400 16.5px/1.65 Manrope,system-ui,sans-serif;background:radial-gradient(1000px 600px at 88% -8%,var(--bg2),transparent 62%),radial-gradient(800px 600px at -10% 108%,rgba(167,139,255,.18),transparent 55%),var(--bg);background-attachment:fixed}
@@ -63,9 +63,10 @@ h1{font-size:clamp(40px,6.4vw,70px);letter-spacing:-.02em;background:linear-grad
 .caret{display:inline-block;width:2px;height:1em;background:var(--acc);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:40px 0 0}
-.stats div{min-width:112px;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);backdrop-filter:blur(6px)}
-.stats div b{display:block;font-size:30px;line-height:1.15;color:var(--acc)}
-.stats div span{color:var(--muted);font-size:14.5px}
+.stat{display:block;min-width:112px;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);backdrop-filter:blur(6px);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 0 24px -8px var(--acc)}
+.stat b{display:block;font-size:30px;line-height:1.15;color:var(--acc)}
+.stat span{color:var(--muted);font-size:14.5px}
 .run{margin-top:28px;max-width:420px;padding:16px 20px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);backdrop-filter:blur(6px)}
 .run h3{font-size:15px;color:var(--muted);margin-bottom:4px;font-family:Manrope,sans-serif;font-weight:600}
 .run button{display:flex;gap:12px;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line)}
@@ -107,6 +108,22 @@ h1{font-size:clamp(40px,6.4vw,70px);letter-spacing:-.02em;background:linear-grad
 .skilluse{margin:20px 0 0;color:var(--muted);min-height:1.7em}
 .link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc);font-weight:600}
 .link:hover{color:var(--acc)}
+
+.avail{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:4px 14px 4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}
+.avail i{width:8px;height:8px;border-radius:50%;background:#34D399;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+
+/* skill constellation */
+.const{position:relative;height:310px;border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px)}
+.const svg{position:absolute;inset:0;width:100%;height:100%}
+.const polyline{fill:none;stroke:var(--acc);stroke-opacity:.5;stroke-width:1;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.star-b{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;font-size:14.5px;white-space:nowrap;color:var(--muted);transition:color .2s}
+.st{display:block;width:24px;height:24px;filter:drop-shadow(0 0 6px var(--acc));transition:transform .25s}
+.st::before{content:"";display:block;width:100%;height:100%;background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.star-b:hover{color:var(--ink)}
+.star-b:hover .st{transform:scale(1.3) rotate(20deg)}
+.star-b[aria-pressed="true"]{color:var(--acc)}
+.star-b[aria-pressed="true"] .st{transform:scale(1.6) rotate(45deg)}
 
 /* project cards */
 .tools2{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -195,6 +212,19 @@ dialog li[aria-selected="true"]{background:var(--hover);color:var(--acc)}
   .facts{grid-template-columns:110px 1fr}.tl button{grid-template-columns:1fr;gap:2px}
   .pl{font-size:12px;padding:3px 9px 3px 4px}.pl::before{width:12px;height:12px}
 }
+@media (max-width:640px){
+  .const{display:flex;flex-wrap:wrap;gap:10px;height:auto;padding:14px}
+  .const svg{display:none}
+  .star-b{position:static;transform:none;flex-direction:row;padding:5px 14px 5px 10px;border:1px solid var(--line);border-radius:999px;gap:8px}
+  .st{width:14px;height:14px}
+  .star-b[aria-pressed="true"] .st{transform:rotate(45deg)}
+}
+@media print{
+  .const{display:flex!important;flex-wrap:wrap;height:auto!important}
+  .const svg{display:none!important}
+  .star-b{position:static!important;transform:none!important;margin:4px 14px 4px 0;flex-direction:row!important}
+  .avail i{display:none}
+}
 @media print{
   *{color:#000!important;background:none!important;box-shadow:none!important;-webkit-text-fill-color:#000!important;animation:none!important}
   .side,.bar,#prog,#fx,#cur,.sys,.next,.tools2,.tabs,.btns,.run,.stats,.caret,.row button,.link,.msg,#roletabs,#rolebox,.skilluse,#tlsort,dialog{display:none!important}
@@ -233,6 +263,7 @@ dialog li[aria-selected="true"]{background:var(--hover);color:var(--acc)}
   <section class="page" id="p-home">
     <div class="hero">
       <div>
+        <p class="avail"><i></i>Open to OJT and entry-level roles</p>
         <h1>Villy Joe Martinez</h1>
         <p class="role">Computer Engineering student focused on <b id="typed"></b><span class="caret"></span></p>
         <p class="lead">I build backend and front-end features, manage databases, and test software until it breaks, then help fix it. I’m looking for an OJT or entry-level role.</p>
@@ -250,10 +281,10 @@ dialog li[aria-selected="true"]{background:var(--hover);color:var(--acc)}
       </nav>
     </div>
     <div class="stats">
-      <div><b data-to="3">0</b><span>Projects</span></div>
-      <div><b data-to="2">0</b><span>Hackathons</span></div>
-      <div><b data-to="7">0</b><span>Languages</span></div>
-      <div><b data-to="5">0</b><span>Databases</span></div>
+      <a class="stat" href="#projects"><b data-to="3">0</b><span>Projects</span></a>
+      <a class="stat" href="#hackathons"><b data-to="2">0</b><span>Hackathons</span></a>
+      <a class="stat" href="#skills" data-group="Languages"><b data-to="7">0</b><span>Languages</span></a>
+      <a class="stat" href="#skills" data-group="Databases"><b data-to="5">0</b><span>Databases</span></a>
     </div>
     <div class="run">
       <h3>How I test (tap to check)</h3>
@@ -296,7 +327,7 @@ dialog li[aria-selected="true"]{background:var(--hover);color:var(--acc)}
   <section class="page" id="p-skills" hidden>
     <h2 class="title">Skills</h2>
     <div class="tabs" id="skilltabs"></div>
-    <ul class="chips" id="skillchips"></ul>
+    <div class="const" id="skillchips"></div>
     <p class="skilluse" id="skilluse" aria-live="polite"></p>
   </section>
 
@@ -397,8 +428,10 @@ const el = (tag, props={}, kids=[]) => { const e=Object.assign(document.createEl
 // ---------- SKILLS ----------
 let curGroup="Languages";
 const USE={"JavaScript (Node.js)":1,"Python":1,"Firebase / Firestore":1,"HTML":1,"CSS":1,"React":2,"Tailwind CSS":2,"REST API":2};
-function chip(s){
-  const b=el("button",{type:"button",textContent:s}); b.setAttribute("aria-pressed","false");
+const YS=[28,68,24,70,30,66,26];
+function chip(s,pt){
+  const b=el("button",{type:"button",className:"star-b"},[el("i",{className:"st"}),el("span",{textContent:s})]); b.setAttribute("aria-pressed","false");
+  if(pt){b.style.setProperty("--x",pt[0]+"%");b.style.setProperty("--y",pt[1]+"%");}
   b.onclick=()=>{
     $$("#skillchips button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
     const box=$("#skilluse"), idx=USE[s];
@@ -408,12 +441,15 @@ function chip(s){
     l.onclick=()=>go({page:it.page,item:it});
     box.replaceChildren(document.createTextNode(s+" is used in "),l,document.createTextNode("."));
   };
-  return el("li",{},[b]);
+  return b;
 }
 function showSkills(group){
   curGroup=group;
   $$("#skilltabs .tab").forEach(t=>t.setAttribute("aria-selected", String(t.textContent===group)));
-  $("#skillchips").replaceChildren(...SKILLS[group].map(chip));
+  const list=SKILLS[group], n=list.length, box=$("#skillchips");
+  const pts=list.map((_,i)=>[n>1?8+i*(84/(n-1)):50,YS[i%7]]);
+  box.replaceChildren(...list.map((x,i)=>chip(x,pts[i])));
+  box.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.map(q=>q.join(",")).join(" ")+'"/></svg>');
   $("#skilluse").textContent="Select a skill to see where I’ve used it.";
 }
 $("#skilltabs").append(...Object.keys(SKILLS).map(g=>{
@@ -753,6 +789,7 @@ $("#m-dark").onclick=()=>setMode("dark",true);
 $("#m-light").onclick=()=>setMode("light",true);
 setMode(root.dataset.theme==="light"?"light":"dark",false);
 $("#cvbtn").onclick=()=>$("#printbtn").click();
+$$(".stat[data-group]").forEach(a=>a.addEventListener("click",()=>showSkills(a.dataset.group)));
 </script>
 </body>
 </html>
